@@ -48,12 +48,34 @@ products.forEach((products)=>{
                     Added
                 </div>
 
-                <button class="add-to-cart-button button-primary">
+                <button class="add-to-cart-button button-primary js-add-to-cart"
+                data-product-id="${products.id}">
                     Add to Cart
                 </button>
                 </div>
     `;
 });
-console.log(productsHTML);
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
+
+document.querySelectorAll('.js-add-to-cart')
+  .forEach((button)=>{
+    button.addEventListener('click',()=>{
+      const producstId = button.dataset.productsId;
+
+        let matchingItem;
+        cart.forEach((item)=> {
+            if(producstId === item.producstId){
+                matchingItem = item;
+            }
+        });
+        if(matchingItem){
+            matchingItem.quantity +=1;
+        } else{
+            cart.push({
+            productName: producstId,
+            quantity: 1
+            });
+        }
+    });
+});
